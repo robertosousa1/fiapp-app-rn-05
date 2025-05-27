@@ -10,7 +10,7 @@ import {
 import {io} from 'socket.io-client';
 import {Post} from './components/Post';
 
-const socket = io('https://simple-websocket-api-production.up.railway.app');
+const socket = io('https://fiap-app-nodejs-01.onrender.com');
 
 export default function App() {
   const [posts, setPosts] = useState([]);

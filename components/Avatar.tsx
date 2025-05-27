@@ -1,16 +1,26 @@
-import React from 'react';
-import {Image, View, StyleSheet} from 'react-native';
+import React, {useState} from 'react';
+import {Image, View, StyleSheet, Text} from 'react-native';
 
 export function Avatar({src, hasBorder = true}) {
-  if (hasBorder) {
-    return (
-      <View style={styles.avatarWithBorder}>
-        <Image source={{uri: src}} style={styles.avatar} />
-      </View>
-    );
-  }
+  const [error, setError] = useState(false);
 
-  return <Image source={{uri: src}} style={styles.avatar} />;
+  const content = error ? (
+    <View style={[styles.avatar, styles.fallback]}>
+      <Text style={styles.fallbackText}>404</Text>
+    </View>
+  ) : (
+    <Image
+      source={{uri: src}}
+      style={styles.avatar}
+      onError={() => setError(true)}
+    />
+  );
+
+  return hasBorder ? (
+    <View style={styles.avatarWithBorder}>{content}</View>
+  ) : (
+    content
+  );
 }
 
 const styles = StyleSheet.create({
@@ -28,5 +38,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#202024',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  fallback: {
+    backgroundColor: '#8d8d99',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  fallbackText: {
+    color: '#ffffff',
+    fontWeight: 'bold',
+    fontSize: 18,
   },
 });
